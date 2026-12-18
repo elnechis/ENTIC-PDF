@@ -41,6 +41,21 @@ jobs:
           test -f site/assets/js/main.js
           test -f site/assets/js/config.js
 
+      - name: Comprobar secretos de despliegue
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          set -euo pipefail
+          for name in FTP_SERVER FTP_USERNAME FTP_PASSWORD FTP_SERVER_DIR; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Falta el secreto $name en Settings -> Secrets and variables -> Actions."
+              exit 1
+            fi
+          done
+
       - name: Desplegar por FTP/FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:

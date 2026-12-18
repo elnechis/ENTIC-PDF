@@ -20,6 +20,7 @@ La aplicación está desarrollada por **ENTIC Consultant S.A.S.** y su código s
 - [Pruebas y validación](#pruebas-y-validación)
 - [Estructura del repositorio](#estructura-del-repositorio)
 - [Landing web, SEO y despliegue](#landing-web-seo-y-despliegue)
+- [Automatización de web y APP (CI/CD)](#automatización-de-web-y-app-cicd)
 - [Seguridad](#seguridad)
 - [Licencia y condiciones de uso](#licencia-y-condiciones-de-uso)
 - [Publicación del código, auditoría y firma de confianza](#publicación-del-código-auditoría-y-firma-de-confianza)
@@ -349,6 +350,41 @@ Documentación detallada:
 - Estrategia SEO y palabras clave: [`docs/SEO.md`](docs/SEO.md).
 - Subdominio, secretos de despliegue, release y CSP: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
+## Automatización de web y APP (CI/CD)
+
+El repositorio incluye dos workflows de GitHub Actions:
+
+| Cambio en | Workflow | Resultado |
+|---|---|---|
+| `site/**` | `Deploy landing to Hostinger` | Publica la landing en Hostinger por FTP/FTPS |
+| Código de la APP, pruebas, dependencias o archivos legales | `Build and release ENTIC-PDF` | Ejecuta `pytest`, compila `ENTIC-PDF.exe` y publica un release |
+| Etiqueta `v*` | `Build and release ENTIC-PDF` | Publica un release con esa versión |
+
+Flujo normal:
+
+```powershell
+git add .
+git commit -m "descripcion del cambio"
+git push origin main
+```
+
+GitHub Actions hace el resto. La descarga de la landing
+(`releases/latest/download/ENTIC-PDF.exe`) apunta siempre al último release.
+
+Requisitos y detalles:
+
+- Secretos `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` y `FTP_SERVER_DIR` para
+  la web.
+- Permiso **Read and write** en **Settings → Actions → General → Workflow
+  permissions** para publicar releases.
+- La versión se cambia en `pdfusion/__init__.py` (`__version__`).
+
+Guía completa: [`docs/AUTOMATION.md`](docs/AUTOMATION.md).
+
+> La APP no se autoactualiza en segundo plano porque funciona sin conexión y sin
+> telemetría. Lo automático es la compilación y publicación del release; el
+> usuario descarga la nueva versión desde la web o GitHub.
+
 ---
 
 ## Seguridad
@@ -436,6 +472,7 @@ Para hablar con ENTIC sobre ENTIC-PDF, suscripciones comerciales, soporte o perm
 | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) | Licencias y obligaciones de componentes de terceros |
 | [`docs/SEO.md`](docs/SEO.md) | Estrategia SEO, palabras clave y medición |
 | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Despliegue a Hostinger, subdominio, CSP y release |
+| [`docs/AUTOMATION.md`](docs/AUTOMATION.md) | Workflows de GitHub Actions para publicar web y APP automáticamente |
 
 ---
 

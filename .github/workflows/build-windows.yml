@@ -1,0 +1,126 @@
+name: Build and release ENTIC-PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "pdfusion/**"
+      - "tests/**"
+      - "ENTIC-PDF.spec"
+      - "pdfusion_launcher.py"
+      - "requirements.txt"
+      - "requirements-dev.txt"
+      - "third_party_licenses/**"
+      - "LICENSE"
+      - "PRIVACY.md"
+      - "SECURITY.md"
+      - "THIRD_PARTY_NOTICES.md"
+      - ".github/workflows/build-windows.yml"
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Probar, compilar y publicar
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Ejecutar pruebas
+        env:
+          QT_QPA_PLATFORM: offscreen
+          PYTHONIOENCODING: utf-8
+        run: python -m pytest tests -q
+
+      - name: Compilar ejecutable
+        run: python -m PyInstaller --noconfirm --clean ENTIC-PDF.spec
+
+      - name: Verificar ejecutable y generar checksum
+        shell: pwsh
+        run: |
+          $exe = "dist/ENTIC-PDF.exe"
+          if (-not (Test-Path $exe)) { throw "No se genero $exe" }
+          $size = (Get-Item $exe).Length
+          if ($size -lt 50MB) { throw "Ejecutable demasiado pequeno: $size bytes" }
+          Write-Host "EXE: $exe ($([math]::Round($size / 1MB, 1)) MB)"
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash
+          "$hash  ENTIC-PDF.exe" | Set-Content -Path "dist/ENTIC-PDF.exe.sha256" -Encoding ascii
+          Write-Host "SHA256: $hash"
+
+      - name: Calcular version y etiqueta
+        id: meta
+        shell: pwsh
+        run: |
+          $match = Select-String -Path "pdfusion/__init__.py" -Pattern '__version__\s*=\s*"([^"]+)"'
+          if (-not $match) { throw "No se pudo leer __version__ en pdfusion/__init__.py" }
+          $version = $match.Matches[0].Groups[1].Value
+          $shortSha = "${{ github.sha }}".Substring(0, 7)
+          if ("${{ github.ref_type }}" -eq "tag") {
+            $tag = "${{ github.ref_name }}"
+            $name = "ENTIC-PDF $tag"
+          } else {
+            $tag = "v$version-build.${{ github.run_number }}.${{ github.run_attempt }}"
+            $name = "ENTIC-PDF v$version (build ${{ github.run_number }}.${{ github.run_attempt }})"
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "name=$name" >> $env:GITHUB_OUTPUT
+          "short_sha=$shortSha" >> $env:GITHUB_OUTPUT
+
+      - name: Guardar artefacto del workflow
+        uses: actions/upload-artifact@v4
+        with:
+          name: ENTIC-PDF-${{ steps.meta.outputs.version }}-${{ github.run_number }}
+          path: |
+            dist/ENTIC-PDF.exe
+            dist/ENTIC-PDF.exe.sha256
+          retention-days: 30
+
+      - name: Publicar release en GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.name }}
+          body: |
+            ## ENTIC-PDF ${{ steps.meta.outputs.version }}
+
+            Compilación automática generada desde el commit `${{ steps.meta.outputs.short_sha }}`.
+
+            - **Ejecutable:** `ENTIC-PDF.exe` (Windows 10/11 de 64 bits)
+            - **Checksum:** `ENTIC-PDF.exe.sha256`
+            - **Workflow:** [${{ github.workflow }} #${{ github.run_number }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+            > Antes de distribuir el binario deben cumplirse las licencias de terceros
+            > descritas en `THIRD_PARTY_NOTICES.md` (PyMuPDF y PySide6/Qt).
+          files: |
+            dist/ENTIC-PDF.exe
+            dist/ENTIC-PDF.exe.sha256
+          draft: false
+          prerelease: false
+          make_latest: true
+          generate_release_notes: true
