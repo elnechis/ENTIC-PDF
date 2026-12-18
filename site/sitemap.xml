@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://entic-pdf.enticsas.com/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://entic-pdf.enticsas.com/assets/img/og-cover.jpg</image:loc>
+      <image:title>ENTIC-PDF: suite PDF local para Windows</image:title>
+      <image:caption>Une, divide, firma, desbloquea y comprime PDF sin subir archivos a Internet.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://entic-pdf.enticsas.com/assets/img/screenshots/unir-1260.webp</image:loc>
+      <image:title>Unir PDF en ENTIC-PDF</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://entic-pdf.enticsas.com/assets/img/screenshots/dividir-1260.webp</image:loc>
+      <image:title>Dividir PDF por páginas o rangos en ENTIC-PDF</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://entic-pdf.enticsas.com/assets/img/screenshots/firmar-1260.webp</image:loc>
+      <image:title>Firmar PDF con firma visual o certificado PAdES en ENTIC-PDF</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://entic-pdf.enticsas.com/assets/img/screenshots/desbloquear-1260.webp</image:loc>
+      <image:title>Quitar la contraseña de un PDF en ENTIC-PDF</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://entic-pdf.enticsas.com/assets/img/screenshots/comprimir-1260.webp</image:loc>
+      <image:title>Comprimir PDF en ENTIC-PDF</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://entic-pdf.enticsas.com/privacidad.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://entic-pdf.enticsas.com/licencia.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>

@@ -1,0 +1,23 @@
+# Entornos y cachés de Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Artefactos de compilación y pruebas
+build/
+dist/
+.tmp/
+.test-artifacts/
+.tools/
+pytest-of-*/
+*.spec.bak
+qt_test*.png
+
+# Editores y sistema
+.idea/
+.vscode/
+*.log
+Thumbs.db

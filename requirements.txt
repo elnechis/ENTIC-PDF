@@ -1,0 +1,6 @@
+# Dependencias de ejecución (versiones fijadas para compilaciones reproducibles)
+PySide6-Essentials==6.12.1
+PyMuPDF==1.28.2
+pypdf==7.4.0
+Pillow==13.0.0
+pyHanko==0.38.2

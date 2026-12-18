@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENTIC-PDF — Infografía</title>
+<style>
+  :root {
+    --slate: #0F172A;
+    --slate-2: #131F34;
+    --ink: #0B1220;
+    --mist: #F8FAFC;
+    --white: #FFFFFF;
+    --yellow: #FACC15;
+    --yellow-soft: #FEF3C7;
+    --yellow-line: #FDE047;
+    --mint: #10B981;
+    --mint-soft: #ECFDF5;
+    --mint-line: #A7F3D0;
+    --charcoal: #475569;
+    --muted: #64748B;
+    --line: #E2E8F0;
+    --blue: #1E293B;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #E9EEF5; }
+  body {
+    font-family: "Segoe UI", "Segoe UI Variable", Arial, sans-serif;
+    color: var(--slate);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .page {
+    width: 1400px;
+    margin: 0 auto;
+    background: var(--mist);
+    overflow: hidden;
+    position: relative;
+  }
+  .header {
+    position: relative;
+    padding: 58px 72px 106px;
+    color: var(--white);
+    background:
+      radial-gradient(900px 420px at 88% -10%, rgba(250,204,21,.16), transparent 62%),
+      radial-gradient(680px 380px at 6% 110%, rgba(16,185,129,.12), transparent 60%),
+      linear-gradient(135deg, #0B1220 0%, #0F172A 48%, #16243B 100%);
+    overflow: hidden;
+  }
+  .header::after {
+    content: "";
+    position: absolute;
+    width: 620px;
+    height: 620px;
+    border: 1px solid rgba(248,250,252,.08);
+    border-radius: 50%;
+    right: -210px;
+    top: -240px;
+  }
+  .header::before {
+    content: "";
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(250,204,21,.12);
+    border-radius: 50%;
+    right: -60px;
+    top: -110px;
+  }
+  .topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .brand img {
+    width: 104px;
+    height: 104px;
+    border-radius: 28px;
+    box-shadow: 0 20px 42px rgba(0,0,0,.38);
+    border: 1px solid rgba(248,250,252,.14);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 54px;
+    line-height: 1;
+    letter-spacing: -1.8px;
+    font-weight: 750;
+  }
+  .brand h1 span { color: var(--yellow); }
+  .brand .tagline {
+    margin-top: 11px;
+    color: #CBD5E1;
+    font-size: 17px;
+    letter-spacing: .2px;
+    font-weight: 500;
+  }
+  .platform {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid rgba(248,250,252,.18);
+    border-radius: 999px;
+    color: #E2E8F0;
+    background: rgba(248,250,252,.05);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .3px;
+  }
+  .platform .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 0 5px rgba(16,185,129,.13);
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: end;
+    gap: 52px;
+    margin-top: 54px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero h2 {
+    margin: 0;
+    font-size: 58px;
+    line-height: 1.06;
+    letter-spacing: -2.2px;
+    max-width: 780px;
+    font-weight: 750;
+  }
+  .hero h2 em {
+    color: var(--yellow);
+    font-style: normal;
+  }
+  .hero p {
+    margin: 22px 0 0;
+    color: #CBD5E1;
+    font-size: 20px;
+    line-height: 1.55;
+    max-width: 710px;
+    font-weight: 400;
+  }
+  .cta-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 5px;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--yellow);
+    color: var(--slate);
+    padding: 16px 23px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 750;
+    box-shadow: 0 12px 28px rgba(250,204,21,.18);
+  }
+  .cta svg { width: 20px; height: 20px; }
+  .cta-note {
+    color: #94A3B8;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .cta-note strong { color: #E2E8F0; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: -62px 72px 0;
+    position: relative;
+    z-index: 4;
+  }
+  .stat {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px 22px 20px;
+    box-shadow: 0 16px 32px rgba(15,23,42,.09);
+  }
+  .stat .num {
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    color: var(--slate);
+  }
+  .stat .num em { color: #A16207; font-style: normal; }
+  .stat .label {
+    margin-top: 8px;
+    color: var(--charcoal);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .stat .micro {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .stat .topline-mini {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .stat .glyph {
+    width: 30px; height: 30px; border-radius: 9px;
+    display: grid; place-items: center;
+    background: var(--yellow-soft); color: #A16207;
+  }
+  .stat .glyph svg { width: 17px; height: 17px; }
+  .stat .pill {
+    font-size: 10px; font-weight: 700; letter-spacing: .5px;
+    text-transform: uppercase; color: #047857;
+    background: var(--mint-soft); border: 1px solid var(--mint-line);
+    border-radius: 999px; padding: 4px 8px;
+  }
+
+  main { padding: 62px 72px 0; }
+  .section-head { margin-bottom: 28px; }
+  .eyebrow {
+    color: #A16207;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+  }
+  .section-head h3 {
+    margin: 8px 0 0;
+    font-size: 34px;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    font-weight: 750;
+  }
+  .section-head p {
+    margin: 10px 0 0;
+    color: var(--charcoal);
+    font-size: 15px;
+    line-height: 1.55;
+    max-width: 760px;
+  }
+
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .tool {
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    padding: 24px 24px 23px;
+    min-height: 188px;
+    overflow: hidden;
+  }
+  .tool::after {
+    content: "";
+    position: absolute;
+    width: 92px; height: 92px;
+    border-radius: 50%;
+    right: -34px; bottom: -38px;
+    background: #F8FAFC;
+  }
+  .tool .icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: grid; place-items: center;
+    background: var(--yellow-soft);
+    border: 1px solid #FDE68A;
+    color: #A16207;
+  }
+  .tool .icon svg { width: 23px; height: 23px; }
+  .tool h4 {
+    margin: 16px 0 6px;
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: -.2px;
+  }
+  .tool p {
+    margin: 0;
+    color: var(--charcoal);
+    font-size: 13px;
+    line-height: 1.52;
+    max-width: 330px;
+  }
+  .tool .tag {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: #047857;
+  }
+  .tool.dark {
+    background: linear-gradient(145deg, #111C30, #0B1220);
+    border-color: #1E293B;
+    color: var(--white);
+  }
+  .tool.dark h4 { color: var(--white); }
+  .tool.dark p { color: #CBD5E1; }
+  .tool.dark .icon {
+    background: rgba(16,185,129,.13);
+    border-color: rgba(16,185,129,.30);
+    color: #6EE7B7;
+  }
+  .tool.dark::after { background: rgba(248,250,252,.035); }
+  .tool.dark .tag { color: #6EE7B7; }
+
+  .trust {
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+    gap: 18px;
+    margin-top: 46px;
+  }
+  .trust-main {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 34px 36px;
+    background:
+      radial-gradient(500px 260px at 90% 0%, rgba(250,204,21,.12), transparent 62%),
+      linear-gradient(140deg, #0B1220, #142238);
+    color: var(--white);
+  }
+  .trust-main::after {
+    content: "";
+    position: absolute;
+    right: -84px; bottom: -104px;
+    width: 310px; height: 310px;
+    border-radius: 50%;
+    border: 1px solid rgba(248,250,252,.08);
+  }
+  .trust-main .eyebrow { color: #FACC15; }
+  .trust-main h3 {
+    margin: 9px 0 0;
+    font-size: 31px;
+    line-height: 1.16;
+    letter-spacing: -1px;
+    font-weight: 750;
+    max-width: 520px;
+  }
+  .trust-main p {
+    margin: 12px 0 0;
+    color: #CBD5E1;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 535px;
+  }
+  .trust-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px 18px;
+    margin-top: 23px;
+    position: relative;
+    z-index: 2;
+  }
+  .trust-item {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    color: #E2E8F0;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .trust-item .check {
+    flex: 0 0 18px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(16,185,129,.18);
+    border: 1px solid rgba(16,185,129,.42);
+    color: #6EE7B7;
+    margin-top: 1px;
+  }
+  .trust-item .check svg { width: 11px; height: 11px; }
+  .side-stack { display: grid; gap: 12px; }
+  .side-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 22px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .side-card .icon {
+    width: 38px; height: 38px; flex: 0 0 38px;
+    border-radius: 11px;
+    background: var(--mint-soft);
+    border: 1px solid var(--mint-line);
+    color: #047857;
+    display: grid; place-items: center;
+  }
+  .side-card .icon svg { width: 20px; height: 20px; }
+  .side-card h4 { margin: 1px 0 4px; font-size: 14.5px; font-weight: 750; }
+  .side-card p { margin: 0; color: var(--charcoal); font-size: 12px; line-height: 1.5; }
+
+  .license {
+    margin-top: 46px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 32px 34px 30px;
+  }
+  .license-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 24px; margin-bottom: 22px;
+  }
+  .license-head h3 {
+    margin: 8px 0 0; font-size: 28px; letter-spacing: -.8px; font-weight: 750;
+  }
+  .license-head p {
+    margin: 8px 0 0; color: var(--charcoal); font-size: 13px; line-height: 1.5;
+    max-width: 670px;
+  }
+  .source-badge {
+    flex: 0 0 auto;
+    border: 1px solid #CBD5E1;
+    background: #F8FAFC;
+    color: var(--slate);
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .4px;
+    white-space: nowrap;
+  }
+  .license-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .license-card {
+    border: 1px solid var(--line);
+    background: #F8FAFC;
+    border-radius: 14px;
+    padding: 19px 20px;
+  }
+  .license-card.highlight {
+    background: #FEFCE8;
+    border-color: #FDE047;
+  }
+  .license-card .kicker {
+    font-size: 10px; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .license-card h4 { margin: 7px 0 5px; font-size: 16px; font-weight: 750; }
+  .license-card p { margin: 0; color: var(--charcoal); font-size: 12px; line-height: 1.5; }
+  .license-card .price {
+    margin-top: 10px; color: var(--slate); font-size: 20px; font-weight: 800;
+    letter-spacing: -.5px;
+  }
+  .license-card .price span { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+  .license-foot {
+    margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 11px; line-height: 1.5;
+  }
+
+  .steps {
+    margin-top: 46px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .step {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 23px 24px;
+    display: flex;
+    gap: 15px;
+  }
+  .step .n {
+    width: 32px; height: 32px; flex: 0 0 32px;
+    border-radius: 50%;
+    background: var(--slate);
+    color: var(--yellow);
+    display: grid; place-items: center;
+    font-size: 14px; font-weight: 800;
+  }
+  .step h4 { margin: 2px 0 4px; font-size: 14.5px; font-weight: 750; }
+  .step p { margin: 0; color: var(--charcoal); font-size: 12px; line-height: 1.5; }
+
+  .footer {
+    margin-top: 50px;
+    padding: 30px 72px 34px;
+    background: var(--slate);
+    color: #CBD5E1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .footer-brand { display: flex; align-items: center; gap: 13px; }
+  .footer-brand img { width: 38px; height: 38px; border-radius: 10px; }
+  .footer-brand strong { color: var(--white); font-size: 15px; letter-spacing: -.2px; }
+  .footer-brand span { display: block; color: #94A3B8; font-size: 11px; margin-top: 2px; }
+  .footer-meta { text-align: right; font-size: 11px; line-height: 1.6; color: #94A3B8; }
+  .footer-meta strong { color: #E2E8F0; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <div class="topline">
+      <div class="brand">
+        <img src="icon.png" alt="Logotipo ENTIC-PDF">
+        <div>
+          <h1>ENTIC<span>-PDF</span></h1>
+          <div class="tagline">Suite PDF corporativa · 100 % local</div>
+        </div>
+      </div>
+      <div class="platform"><span class="dot"></span> Windows 10 / 11 · Sin conexión</div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <h2>Tus documentos,<br><em>bajo control.</em></h2>
+        <p>Une, divide, firma, desbloquea y comprime PDF sin subir un solo archivo a Internet. La herramienta de escritorio que combina productividad, privacidad y trazabilidad.</p>
+      </div>
+      <div class="cta-wrap">
+        <div class="cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Descarga para Windows
+        </div>
+        <div class="cta-note"><strong>Instalación sencilla.</strong> Sin cuentas, sin suscripciones para uso personal y pequeñas organizaciones.</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="topline-mini">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <div class="pill">En una app</div>
+      </div>
+      <div class="num">5 <em>herramientas</em></div>
+      <div class="label">Todo el flujo PDF</div>
+      <div class="micro">Unir · dividir · firmar · desbloquear · comprimir</div>
+    </div>
+    <div class="stat">
+      <div class="topline-mini">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div class="pill">Privacidad</div>
+      </div>
+      <div class="num">100 <em>% local</em></div>
+      <div class="label">Sin nube ni telemetría</div>
+      <div class="micro">Tus archivos no salen de tu equipo</div>
+    </div>
+    <div class="stat">
+      <div class="topline-mini">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M5 16h14"/><path d="m8 5-3 3 3 3"/><path d="m16 13 3 3-3 3"/></svg></div>
+        <div class="pill">Firma</div>
+      </div>
+      <div class="num">PAdES</div>
+      <div class="label">Firma digital con certificado</div>
+      <div class="micro">Sello visible o invisible · .pfx / .p12</div>
+    </div>
+    <div class="stat">
+      <div class="topline-mini">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+        <div class="pill">Trazabilidad</div>
+      </div>
+      <div class="num">Marca <em>invisible</em></div>
+      <div class="label">Procedencia en cada salida</div>
+      <div class="micro">Versión, operación, fecha y UUID</div>
+    </div>
+  </section>
+
+  <main>
+
+    <div class="section-head">
+      <div class="eyebrow">Herramientas</div>
+      <h3>Todo el trabajo PDF, sin cambiar de aplicación</h3>
+      <p>Una interfaz clara, arrastrar y soltar, y procesos que se ejecutan en segundo plano para que puedas seguir trabajando.</p>
+    </div>
+
+    <section class="tools">
+      <article class="tool">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l4 4v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M16 3v5h5"/><path d="M9 14h6"/><path d="M12 11v6"/></svg></div>
+        <h4>Unir PDF</h4>
+        <p>Combina varios documentos en un solo archivo y ordena las páginas con flechas antes de guardar.</p>
+        <span class="tag">Arrastra varios archivos</span>
+      </article>
+
+      <article class="tool">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M9 3v18"/><path d="m13 9 3 3-3 3"/></svg></div>
+        <h4>Dividir PDF</h4>
+        <p>Extrae una selección, separa cada página o crea archivos por rangos como <strong>1-3, 4-6, 8</strong>.</p>
+        <span class="tag">Selección · por página · rangos</span>
+      </article>
+
+      <article class="tool">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/><path d="m15 5 3 3"/></svg></div>
+        <h4>Firmar PDF</h4>
+        <p>Dibuja tu firma, importa una imagen o firma criptográficamente con certificado PAdES.</p>
+        <span class="tag">Visual · imagen · certificado</span>
+      </article>
+
+      <article class="tool">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/><path d="m15 15 2 2-2 2"/></svg></div>
+        <h4>Quitar contraseña</h4>
+        <p>Desbloquea tus PDF con la contraseña de apertura o de propietario y elimina las restricciones.</p>
+        <span class="tag">Cifrado AES · sin conexión</span>
+      </article>
+
+      <article class="tool">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="m14 10 7-7"/><path d="m3 21 7-7"/></svg></div>
+        <h4>Comprimir PDF</h4>
+        <p>Reduce el peso con perfiles Ligera, Equilibrada, Fuerte o Personalizada, sin perder legibilidad.</p>
+        <span class="tag">Nunca más pesado que el original</span>
+      </article>
+
+      <article class="tool dark">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+        <h4>Procedencia invisible</h4>
+        <p>Cada PDF creado o editado lleva metadatos de procedencia: app, operación, fecha UTC y un identificador único.</p>
+        <span class="tag">Sin datos personales</span>
+      </article>
+    </section>
+
+    <section class="trust">
+      <div class="trust-main">
+        <div class="eyebrow">Privacidad de verdad</div>
+        <h3>El documento se queda en tu equipo. Siempre.</h3>
+        <p>ENTIC-PDF no incluye conexiones de red, cuentas ni telemetría. El procesamiento ocurre íntegramente en Windows, incluso si trabajas sin Internet.</p>
+        <div class="trust-list">
+          <div class="trust-item"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span> Sin subida de archivos</div>
+          <div class="trust-item"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span> Sin cuentas de usuario</div>
+          <div class="trust-item"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span> Sin telemetría ni publicidad</div>
+          <div class="trust-item"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span> Contraseñas solo en memoria</div>
+          <div class="trust-item"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span> Escritura atómica de salidas</div>
+          <div class="trust-item"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span> Firma local de documentos</div>
+        </div>
+      </div>
+      <div class="side-stack">
+        <div class="side-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M5 16h14"/><path d="m8 5-3 3 3 3"/><path d="m16 13 3 3-3 3"/></svg></div>
+          <div><h4>Firmas que se verifican</h4><p>Firma visual con transparencia y firma PAdES con certificado .pfx o .p12, con sello visible u oculto.</p></div>
+        </div>
+        <div class="side-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+          <div><h4>Rendimiento cuidado</h4><p>Operaciones pesadas en segundo plano, perfiles de compresión defensivos y salidas que nunca quedan a medias.</p></div>
+        </div>
+        <div class="side-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <div><h4>Diseñado para cumplir</h4><p>Marca de procedencia, avisos de firmas existentes y licencias de terceros documentadas.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="license">
+      <div class="license-head">
+        <div>
+          <div class="eyebrow">Licencia clara</div>
+          <h3>Gratis para empezar. Justo al crecer.</h3>
+          <p>Uso personal y organizaciones de hasta 25 empleados sin coste. Las empresas con más de 25 empleados cuentan con una Suscripción Comercial que sostiene el desarrollo y el soporte.</p>
+        </div>
+        <div class="source-badge">Código disponible en GitHub</div>
+      </div>
+      <div class="license-grid">
+        <div class="license-card highlight">
+          <div class="kicker">Uso personal</div>
+          <h4>Personas</h4>
+          <p>Para tus documentos, tu firma y tu día a día.</p>
+          <div class="price">Gratis</div>
+        </div>
+        <div class="license-card highlight">
+          <div class="kicker">Pequeñas organizaciones</div>
+          <h4>Hasta 25 empleados</h4>
+          <p>Uso interno sin coste, incluyendo empresas vinculadas.</p>
+          <div class="price">Gratis</div>
+        </div>
+        <div class="license-card">
+          <div class="kicker">Organizaciones</div>
+          <h4>Más de 25 empleados</h4>
+          <p>Acceso mediante Suscripción Comercial, con alcance y soporte acordados.</p>
+          <div class="price">Suscripción <span>comercial</span></div>
+        </div>
+      </div>
+      <div class="license-foot">El código se publica para transparencia, auditoría y colaboración. No es una licencia de código abierto: el uso empresarial se rige por ENTIC-PDF Source-Available License.</div>
+    </section>
+
+    <section class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <div><h4>Descarga</h4><p>Obtén el ejecutable para Windows desde la página oficial de descargas.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <div><h4>Abre la app</h4><p>Sin instalaciones complejas ni configuración de servidores.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <div><h4>Arrastra tu PDF</h4><p>Elige la herramienta, ajusta las opciones y guarda el resultado.</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <img src="icon.png" alt="">
+      <div><strong>ENTIC-PDF</strong><span>Una solución de ENTIC Consultant S.A.S.</span></div>
+    </div>
+    <div class="footer-meta"><strong>Windows 10 / 11</strong> · Procesamiento local · Sin telemetría<br>Descarga, licencias y seguridad en la página oficial de ENTIC-PDF.</div>
+  </footer>
+
+</div>
+</body>
+</html>

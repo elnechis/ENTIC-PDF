@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+# Contenido y recursos rastreables
+Allow: /assets/
+Allow: /privacidad.html
+Allow: /licencia.html
+
+Sitemap: https://entic-pdf.enticsas.com/sitemap.xml

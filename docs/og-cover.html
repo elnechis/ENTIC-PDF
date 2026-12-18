@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200, initial-scale=1">
+<title>ENTIC-PDF — Portada social (1200 × 630)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #0F172A; }
+  body {
+    font-family: "Segoe UI", "Segoe UI Variable", Arial, sans-serif;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    position: relative;
+    width: 1200px; height: 630px;
+    padding: 56px 64px;
+    background:
+      radial-gradient(620px 360px at 92% 0%, rgba(250,204,21,.20), transparent 62%),
+      radial-gradient(520px 340px at 4% 108%, rgba(16,185,129,.16), transparent 62%),
+      linear-gradient(135deg, #0B1220 0%, #0F172A 50%, #16243B 100%);
+    overflow: hidden;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(248,250,252,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(248,250,252,.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(700px 480px at 70% 45%, #000 30%, transparent 100%);
+  }
+  .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(248,250,252,.08); }
+  .ring.a { width: 560px; height: 560px; right: -180px; top: -240px; }
+  .ring.b { width: 320px; height: 320px; right: -40px; top: -120px; border-color: rgba(250,204,21,.16); }
+
+  .brand { position: relative; display: flex; align-items: center; gap: 16px; }
+  .brand img { width: 56px; height: 56px; border-radius: 15px; border: 1px solid rgba(248,250,252,.16); }
+  .brand strong { font-size: 26px; letter-spacing: -.4px; font-weight: 750; }
+  .brand strong span { color: #FACC15; }
+  .brand small { display: block; margin-top: 2px; font-size: 13px; color: #94A3B8; letter-spacing: .3px; }
+
+  .copy { position: relative; margin-top: 62px; max-width: 560px; }
+  .copy h1 {
+    font-size: 68px; line-height: 1.02; letter-spacing: -2.6px; font-weight: 780;
+  }
+  .copy h1 em { font-style: normal; color: #FACC15; }
+  .copy p {
+    margin-top: 20px; font-size: 20px; line-height: 1.5; color: #CBD5E1; max-width: 480px;
+  }
+  .chips { position: relative; display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 999px;
+    border: 1px solid rgba(248,250,252,.16);
+    background: rgba(248,250,252,.05);
+    font-size: 13px; font-weight: 600; color: #E2E8F0;
+  }
+  .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: #10B981; }
+
+  .shot-wrap {
+    position: absolute; right: -54px; top: 108px;
+    width: 620px;
+    transform: rotate(-4deg);
+    filter: drop-shadow(0 36px 60px rgba(0,0,0,.55));
+  }
+  .shot-frame {
+    border-radius: 18px; overflow: hidden;
+    border: 1px solid rgba(248,250,252,.16);
+    background: #0B1220;
+    padding: 8px;
+  }
+  .shot-frame img { display: block; width: 100%; height: auto; border-radius: 11px; }
+
+  .float {
+    position: absolute; right: 302px; bottom: 42px;
+    display: flex; align-items: center; gap: 10px;
+    background: #fff; color: #0F172A;
+    border-radius: 14px; padding: 12px 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.35);
+    transform: rotate(-2deg);
+  }
+  .float .ic {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: #ECFDF5; border: 1px solid #A7F3D0; color: #047857;
+    display: grid; place-items: center;
+  }
+  .float .ic svg { width: 18px; height: 18px; }
+  .float strong { display: block; font-size: 13px; font-weight: 750; letter-spacing: -.1px; }
+  .float span { display: block; margin-top: 1px; font-size: 11px; color: #64748B; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="grid"></div>
+    <div class="ring a"></div>
+    <div class="ring b"></div>
+
+    <div class="brand">
+      <img src="../site/assets/img/logo.png" alt="">
+      <div>
+        <strong>ENTIC<span>-PDF</span></strong>
+        <small>Suite PDF corporativa · 100 % local</small>
+      </div>
+    </div>
+
+    <div class="copy">
+      <h1>Tus documentos,<br><em>bajo control.</em></h1>
+      <p>Une, divide, firma, desbloquea y comprime PDF sin subir un solo archivo a Internet.</p>
+    </div>
+
+    <div class="chips">
+      <span class="chip"><span class="dot"></span> 100 % local</span>
+      <span class="chip">Windows 10 / 11</span>
+      <span class="chip">Gratis hasta 25 empleados</span>
+    </div>
+
+    <div class="shot-wrap">
+      <div class="shot-frame">
+        <img src="../site/assets/img/screenshots/unir-1260.webp" alt="">
+      </div>
+    </div>
+
+    <div class="float">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+      </span>
+      <div><strong>Privacidad local</strong><span>Sin nube, sin cuentas, sin telemetría</span></div>
+    </div>
+  </div>
+</body>
+</html>

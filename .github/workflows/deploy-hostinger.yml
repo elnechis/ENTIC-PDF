@@ -1,0 +1,59 @@
+name: Deploy landing to Hostinger
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy-hostinger.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-hostinger-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Publicar site/ en Hostinger
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://entic-pdf.enticsas.com
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verificar archivos estáticos
+        run: |
+          set -euo pipefail
+          test -f site/index.html
+          test -f site/.htaccess
+          test -f site/404.html
+          test -f site/privacidad.html
+          test -f site/licencia.html
+          test -f site/robots.txt
+          test -f site/sitemap.xml
+          test -f site/llms.txt
+          test -f site/assets/css/styles.css
+          test -f site/assets/js/main.js
+          test -f site/assets/js/config.js
+
+      - name: Desplegar por FTP/FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./site/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/*.map

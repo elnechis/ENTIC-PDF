@@ -1,0 +1,187 @@
+# Licencia de Código Disponible y Suscripción Comercial ENTIC-PDF v1.0
+
+**Copyright © 2026 ENTIC Consultant S.A.S. Todos los derechos reservados.**
+
+Esta licencia se aplica al software **ENTIC-PDF** (código fuente, ejecutables,
+recursos gráficos, documentación, actualizaciones y versiones sucesivas) cuyo
+titular es **ENTIC Consultant S.A.S.** (en adelante, «ENTIC»).
+
+> Esta licencia es **source-available**, no una licencia de código abierto
+> aprobada por la OSI. El código se publica en GitHub para transparencia,
+> auditoría y colaboración, pero su uso comercial está sujeto al umbral y a la
+> **Suscripción Comercial** descritos a continuación.
+
+## 1. Definiciones
+
+- **Software**: el código fuente, el ejecutable `ENTIC-PDF`, los recursos, la
+  documentación, los scripts y las actualizaciones distribuidas por ENTIC.
+- **Usuario Particular**: persona natural que usa el Software para fines
+  personales, sin actividad comercial.
+- **Organización**: persona jurídica o entidad, pública o privada, con o sin
+  ánimo de lucro.
+- **Empleados**: todas las personas vinculadas laboralmente a la Organización,
+  incluidas jornada parcial, temporales y contratistas cuyo trabajo se realice
+  bajo su dirección, así como los de sus empresas vinculadas o subordinadas.
+- **Pequeña Organización**: Organización que, junto con sus empresas vinculadas
+  o subordinadas, tiene **25 o menos Empleados** en total.
+- **Suscripción Comercial**: plan de pago ofrecido por ENTIC que autoriza el
+  uso del Software a Organizaciones con **más de 25 Empleados**, según las
+  condiciones comerciales y el alcance contratados.
+- **Uso Interno**: instalación y ejecución del Software en equipos de un Usuario
+  Particular o de una Organización para procesar sus propios documentos o los de
+  sus clientes, sin ofrecer el Software como producto o servicio independiente
+  a terceros.
+
+## 2. Concesión
+
+ENTIC concede al Usuario Particular y a la Pequeña Organización una licencia:
+
+- **Gratuita**, para Uso Interno;
+- **No exclusiva**, **no transferible** y **revocable** conforme a esta licencia;
+- **Limitada** a la versión y a las condiciones aquí establecidas.
+
+La licencia permite instalar y usar el ejecutable y consultar, auditar y
+modificar el código fuente para Uso Interno dentro del alcance gratuito. Las
+modificaciones deben conservar los avisos de autoría y las licencias de
+terceros.
+
+Las Organizaciones con **más de 25 Empleados** requieren una **Suscripción
+Comercial** vigente para instalar, usar o desplegar el Software. Sin
+Suscripción Comercial no existe autorización de uso para esas Organizaciones y
+deberán abstenerse de utilizarlo hasta contratarla. El alcance, número de
+instalaciones, soporte, actualizaciones y vigencia de la Suscripción Comercial
+se fijan en el contrato o pedido comercial correspondiente.
+
+## 3. Restricciones
+
+Respecto del código y recursos titularidad de ENTIC, y sin perjuicio de los
+derechos que la ley reconozca al usuario o de las licencias de terceros:
+
+1. No redistribuir, revender, alquilar, sublicenciar ni poner el Software a
+   disposición de terceros como producto independiente, salvo autorización
+   escrita de ENTIC.
+2. No ofrecer el Software como servicio gestionado (SaaS), BPO o servicio
+   equivalente para terceros fuera del alcance contratado.
+3. No eliminar, ocultar, falsificar o alterar los avisos de autoría, marcas ni
+   la marca invisible de procedencia descrita en la sección 6 para ocultar el
+   uso de ENTIC-PDF.
+4. No usar el nombre, el logotipo ni las marcas de ENTIC-PDF o ENTIC de forma
+   que sugiera patrocinio, respaldo o afiliación no autorizados.
+5. No eludir deliberadamente el umbral de la Suscripción Comercial mediante
+   división artificial de la Organización, empresas pantalla o declaraciones
+   falsas sobre el número de Empleados.
+6. No ejecutar acciones contrarias a la ley aplicable, a derechos de autor de
+   terceros o a los derechos de privacidad de otras personas.
+
+Nada en esta licencia limita las facultades que la ley otorgue sobre
+componentes de terceros ni exige el pago de la Suscripción Comercial a quien
+ejerza un derecho legalmente irrenunciable.
+
+## 4. Suscripción Comercial
+
+La Suscripción Comercial es un derecho de uso pagado, personal para la
+Organización contratante y limitado al alcance pactado. Su vigencia, tarifas,
+renovación, soporte y condiciones de suspensión o terminación se rigen por el
+contrato comercial aplicable. La falta de pago faculta a ENTIC para suspender o
+terminar el derecho de uso de la Suscripción Comercial.
+
+La existencia de una Pequeña Organización se presume por declaración de buena fe
+del usuario, sin que el Software recopile telemetría ni datos personales. ENTIC
+podrá solicitar constancia razonable del cumplimiento del umbral cuando exista
+un indicio fundado de uso no autorizado.
+
+## 5. Código fuente en GitHub y contribuciones
+
+ENTIC publica el código fuente en un repositorio oficial de GitHub para
+transparencia, auditoría, seguridad y colaboración. La publicación:
+
+- no convierte el Software en código abierto;
+- no concede derechos sobre componentes de terceros distintos de los previstos
+  en sus propias licencias;
+- no autoriza la redistribución fuera de lo permitido en esta licencia.
+
+Al enviar una contribución (por ejemplo, un *pull request*), el autor declara
+que es titular de los derechos de autoría o cuenta con autorización suficiente
+y concede a ENTIC una licencia perpetua, mundial, gratuita e irrevocable para
+usar, reproducir, modificar y distribuir la contribución dentro de ENTIC-PDF,
+conservando el autor sus derechos morales y los avisos de autoría. Las
+contribuciones pueden ser aceptadas o rechazadas por ENTIC.
+
+## 6. Marca invisible de procedencia
+
+ENTIC-PDF incrusta automáticamente una **marca invisible de procedencia** en
+los PDF que crea o edita: una clave de metadatos `/ENTICPDF` en el diccionario
+de información del PDF, junto con los valores `Producer` y `Keywords`
+correspondientes. La marca incluye únicamente:
+
+- la versión de la aplicación;
+- la operación realizada (por ejemplo, `merge`, `split`, `compress`, `unlock`,
+  `sign_visual` o `sign_certificate`);
+- la fecha y hora UTC de la edición;
+- un identificador aleatorio del archivo de salida.
+
+La marca **no altera el contenido visible del PDF ni incorpora datos personales
+del usuario**. Es un mecanismo de procedencia y no un sistema DRM ni una medida
+tecnológica de protección; otras herramientas pueden eliminar o reescribir los
+metadatos. No está permitido eliminar o falsificar intencionalmente esta marca
+para ocultar el uso de ENTIC-PDF o atribuir la edición a otra aplicación.
+
+## 7. Privacidad y datos locales
+
+El Software se ejecuta localmente y no envía telemetría ni documentos a Internet.
+La firma manuscrita recordada, los registros rotativos y demás datos locales se
+rigen por `PRIVACY.md`. El usuario conserva la responsabilidad sobre los
+archivos PDF que procesa y sobre la legalidad del tratamiento de su contenido.
+
+## 8. Propiedad intelectual de terceros
+
+El Software usa componentes de terceros bajo sus propias licencias, relacionadas
+en `THIRD_PARTY_NOTICES.md` y en la carpeta `third_party_licenses/`. Esas
+licencias prevalecen sobre esta licencia en lo que respecta a dichos
+componentes. En particular, la distribución de binarios compilados debe cumplir
+las obligaciones de PyMuPDF (AGPL-3.0 o licencia comercial de Artifex) y de
+PySide6 (LGPL-3.0 u otras alternativas), antes de publicar o entregar el
+ejecutable.
+
+## 9. Actualizaciones y modificación de condiciones
+
+ENTIC podrá publicar nuevas versiones del Software y nuevas versiones de esta
+licencia. Las condiciones vigentes de cada versión se publicarán en el
+repositorio oficial y en las notas de la versión correspondiente. Las nuevas
+versiones se regirán por la licencia vigente en el momento de su publicación o
+instalación; los cambios sustanciales se comunicarán en el repositorio o en las
+notas de la versión. Si el usuario no acepta las nuevas condiciones, deberá
+dejar de usar la versión afectada. Las condiciones de una Suscripción Comercial
+ya pagada se mantienen durante su vigencia salvo lo pactado por escrito.
+
+## 10. Garantía y responsabilidad
+
+El Software se entrega «TAL CUAL» y «SEGÚN DISPONIBILIDAD», sin garantía de
+idoneidad para un propósito específico, ausencia de errores o preservación de
+firmas digitales ajenas. En la medida permitida por la ley aplicable, ENTIC no
+será responsable por daños indirectos, lucro cesante, pérdida de datos o
+archivos dañados. El usuario debe conservar copias de sus documentos originales
+y verificar el resultado antes de usarlo. Nada en esta sección excluye
+responsabilidades que no puedan limitarse legalmente.
+
+## 11. Terminación
+
+Esta licencia termina automáticamente por incumplimiento de sus términos o al
+finalizar la Suscripción Comercial, sin perjuicio de las obligaciones
+devengadas o pactadas. Al terminar, el usuario debe cesar el uso y eliminar las
+copias del Software que estén en su poder, salvo las que deba conservar por
+obligación legal. Las secciones sobre restricciones, propiedad intelectual,
+privacidad, garantía, responsabilidad y ley aplicable sobreviven a la
+terminación.
+
+## 12. Ley aplicable
+
+Esta licencia se rige por las leyes de la República de Colombia. Cualquier
+controversia se someterá a la jurisdicción de los jueces colombianos
+competentes, salvo que la ley imperativa disponga otra cosa.
+
+## 13. Contacto
+
+Para suscripciones comerciales, permisos adicionales o dudas sobre esta
+licencia, utiliza los canales de contacto publicados por ENTIC Consultant S.A.S.
+en el repositorio oficial de ENTIC-PDF en GitHub.

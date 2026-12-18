@@ -1,0 +1,33 @@
+# ENTIC-PDF
+
+> Suite PDF de escritorio para Windows con procesamiento 100 % local. Une, divide, firma (firma visual o certificado PAdES), desbloquea y comprime PDF sin subir archivos a Internet, sin cuentas y sin telemetría.
+
+## Datos clave
+
+- Sitio oficial: https://entic-pdf.enticsas.com/
+- Empresa titular: ENTIC Consultant S.A.S. (https://enticsas.com)
+- Sistema operativo: Windows 10 y Windows 11 de 64 bits.
+- Precio: gratis para uso personal y organizaciones de hasta 25 empleados. Las organizaciones con más de 25 empleados requieren Suscripción Comercial.
+- Licencia: source-available (no es código abierto aprobado por la OSI): https://entic-pdf.enticsas.com/licencia.html
+- Repositorio: https://github.com/enticsas/ENTIC-PDF
+- Descarga: https://github.com/enticsas/ENTIC-PDF/releases/latest/download/ENTIC-PDF.exe
+- Contacto: WhatsApp +57 301 406 8431 (https://wa.me/573014068431)
+
+## Funciones
+
+- Unir PDF: combina varios documentos en un solo archivo y elige el orden.
+- Dividir PDF: extrae páginas, separa una página por archivo o divide por rangos.
+- Firmar PDF: firma dibujada, imagen o certificado digital PAdES (.pfx / .p12), con sello visible u oculto.
+- Quitar contraseña: desbloquea PDF con contraseña de apertura o de propietario (solo documentos autorizados).
+- Comprimir PDF: perfiles Ligera, Equilibrada, Fuerte y Personalizada; el resultado nunca pesa más que el original.
+- Procedencia: cada PDF creado o editado incluye metadatos invisibles (/ENTICPDF, Producer y Keywords) con versión, operación, fecha UTC y UUID. No es DRM y no contiene datos personales.
+
+## Páginas
+
+- Inicio: https://entic-pdf.enticsas.com/
+- Privacidad: https://entic-pdf.enticsas.com/privacidad.html
+- Licencia y terceros: https://entic-pdf.enticsas.com/licencia.html
+
+## Nota legal
+
+La distribución del binario está condicionada a resolver la licencia de PyMuPDF (AGPL-3.0 o comercial de Artifex) y las obligaciones LGPL de PySide6. Ver https://github.com/enticsas/ENTIC-PDF/blob/main/THIRD_PARTY_NOTICES.md
