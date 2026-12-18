@@ -9,8 +9,8 @@
 - Sistema operativo: Windows 10 y Windows 11 de 64 bits.
 - Precio: gratis para uso personal y organizaciones de hasta 25 empleados. Las organizaciones con más de 25 empleados requieren Suscripción Comercial.
 - Licencia: source-available (no es código abierto aprobado por la OSI): https://entic-pdf.enticsas.com/licencia.html
-- Repositorio: https://github.com/enticsas/ENTIC-PDF
-- Descarga: https://github.com/enticsas/ENTIC-PDF/releases/latest/download/ENTIC-PDF.exe
+- Repositorio: https://github.com/elnechis/ENTIC-PDF
+- Descarga: https://github.com/elnechis/ENTIC-PDF/releases/latest/download/ENTIC-PDF.exe
 - Contacto: WhatsApp +57 301 406 8431 (https://wa.me/573014068431)
 
 ## Funciones
@@ -30,4 +30,4 @@
 
 ## Nota legal
 
-La distribución del binario está condicionada a resolver la licencia de PyMuPDF (AGPL-3.0 o comercial de Artifex) y las obligaciones LGPL de PySide6. Ver https://github.com/enticsas/ENTIC-PDF/blob/main/THIRD_PARTY_NOTICES.md
+La distribución del binario está condicionada a resolver la licencia de PyMuPDF (AGPL-3.0 o comercial de Artifex) y las obligaciones LGPL de PySide6. Ver https://github.com/elnechis/ENTIC-PDF/blob/main/THIRD_PARTY_NOTICES.md

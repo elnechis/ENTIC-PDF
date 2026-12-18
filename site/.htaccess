@@ -42,7 +42,7 @@ ErrorDocument 404 /404.html
   # únicamente los bloques JSON-LD inline de index.html, privacidad.html y
   # licencia.html. Si editas uno de esos bloques, recalcula su hash
   # (ver docs/DEPLOYMENT.md).
-  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'sha256-sOqqUbHlDfKWo7uBg4GE+7mCcLzflc6MVSbu3eJCNnk=' 'sha256-OaOrRwB5z5PqCGzNA/nIbkFGo6R5lu/XhiYu+lVTCY0=' 'sha256-obc6Pl8a0BXNKypHpr50QC7lwACaDsECPdDmNUjGAOA='; font-src 'self'; connect-src 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'sha256-FKmzRywQh8I1WNFo+2AEz2XPjQYhCwIILQJTwBS3LYQ=' 'sha256-OaOrRwB5z5PqCGzNA/nIbkFGo6R5lu/XhiYu+lVTCY0=' 'sha256-obc6Pl8a0BXNKypHpr50QC7lwACaDsECPdDmNUjGAOA='; font-src 'self'; connect-src 'self'; object-src 'none'; upgrade-insecure-requests"
   # Activa HSTS solo después de verificar que HTTPS funciona en todo el subdominio:
   # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 </IfModule>
