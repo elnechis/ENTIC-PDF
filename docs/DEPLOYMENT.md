@@ -67,13 +67,17 @@ repository secret**:
 | `FTP_SERVER` | `ftp.enticsas.com` o el host FTP de hPanel | Servidor FTP de Hostinger |
 | `FTP_USERNAME` | `u123456789` | Usuario FTP |
 | `FTP_PASSWORD` | `••••••••` | Contraseña FTP (no usar la de hPanel) |
-| `FTP_SERVER_DIR` | `/public_html/entic-pdf/` | Ruta remota de la carpeta del subdominio, terminada en `/` |
+| `FTP_SERVER_DIR` | `/entic-pdf/` | Ruta a la carpeta del subdominio **relativa a la raíz del usuario FTP**, empezando y terminando en `/` |
 
 Notas:
 
-- La ruta puede variar según la cuenta y cómo Hostinger cree el subdominio.
-  Conéctate por FTP (FileZilla o el administrador de archivos) y copia la ruta
-  que aparece al entrar a la carpeta del subdominio.
+- La ruta depende de la carpeta raíz que tenga asignada el usuario FTP. Si al
+  conectarte por FileZilla ves directamente la carpeta `entic-pdf` (la cuenta
+  entra en `public_html`), usa `/entic-pdf/`. Si al conectarte ves
+  `public_html`, usa `/public_html/entic-pdf/`.
+- La opción más segura es crear una cuenta FTP dedicada con directorio
+  `public_html/entic-pdf`: al iniciar sesión entrará directamente en la carpeta
+  del subdominio y `FTP_SERVER_DIR` será `/`.
 - El workflow usa **FTPS** en el puerto 21. Si tu cuenta solo permite FTP
   plano, cambia `protocol: ftps` por `protocol: ftp` en
   `.github/workflows/deploy-hostinger.yml`.

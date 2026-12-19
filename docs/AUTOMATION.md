@@ -42,7 +42,27 @@ En GitHub: **Settings → Secrets and variables → Actions → New repository s
 | `FTP_SERVER` | `ftp.enticsas.com` | Host FTP que muestra Hostinger |
 | `FTP_USERNAME` | `u123456789` | Usuario FTP |
 | `FTP_PASSWORD` | `********` | Contraseña FTP (no la de hPanel) |
-| `FTP_SERVER_DIR` | `/public_html/entic-pdf/` | Raíz del subdominio, terminando en `/` |
+| `FTP_SERVER_DIR` | `/entic-pdf/` | Ruta a la carpeta del subdominio relativa a la raíz del usuario FTP, empezando y terminando en `/` |
+
+#### Cómo obtener los valores en Hostinger
+
+1. En **hPanel**, abre **Sitios web → enticsas.com → Administrar**.
+2. En la barra lateral, entra a **Archivos → Cuentas FTP**.
+3. Allí aparecen el **host FTP** (puede ser `ftp.enticsas.com` o una IP),
+   el **usuario FTP** y el **puerto 21**. Si no sabes la contraseña, pulsa
+   **Cambiar contraseña FTP** y guarda la nueva.
+4. Para la ruta, abre **Archivos → Administrador de archivos** y localiza la
+   carpeta raíz de `entic-pdf.enticsas.com`. Lo habitual es
+   `public_html/entic-pdf`.
+5. `FTP_SERVER_DIR` se escribe **relativo a la carpeta donde entra el usuario
+   FTP**:
+   - Si la cuenta FTP entra en `public_html` (lo habitual), la ruta es
+     `/entic-pdf/`.
+   - Si al conectarte con FileZilla ves `public_html` al inicio, la ruta es
+     `/public_html/entic-pdf/`.
+   - Opción recomendada: crea una cuenta FTP dedicada con directorio
+     `public_html/entic-pdf`. Esa cuenta entra directamente al subdominio y
+     `FTP_SERVER_DIR` se escribe como `/`.
 
 También se puede crear el entorno **`production`** en
 **Settings → Environments** si se quieren usar secretos de entorno.
